@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>每日问候</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 50%, #fef3f2 100%);
+      color: #1f2937;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 560px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 20px;
+      box-shadow: 0 20px 45px rgba(79, 70, 229, 0.12);
+      padding: 44px 40px;
+      text-align: center;
+    }
+
+    .greeting {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #4338ca;
+      line-height: 1.35;
+    }
+
+    .date {
+      margin-top: 14px;
+      font-size: 1.05rem;
+      color: #6b7280;
+      letter-spacing: 0.04em;
+    }
+
+    .divider {
+      width: 56px;
+      height: 3px;
+      margin: 30px auto;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #818cf8, #f472b6);
+    }
+
+    .quote {
+      font-size: 1.35rem;
+      font-weight: 500;
+      line-height: 1.7;
+      color: #111827;
+    }
+
+    .quote::before { content: "“"; }
+    .quote::after { content: "”"; }
+
+    .author {
+      margin-top: 18px;
+      font-size: 1rem;
+      color: #6b7280;
+      text-align: right;
+    }
+
+    .author::before { content: "—— "; }
+
+    @media (max-width: 480px) {
+      .card { padding: 34px 24px; }
+      .greeting { font-size: 1.6rem; }
+      .quote { font-size: 1.15rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <p class="greeting" id="greeting"></p>
+    <p class="date" id="date"></p>
+    <div class="divider"></div>
+    <blockquote class="quote" id="quote"></blockquote>
+    <p class="author" id="author"></p>
+  </main>
+
+  <script>
+    // 本地名言数据 —— 无外部请求，离线可用。
+    const QUOTES = [
+      { quote: "宝剑锋从磨砺出，梅花香自苦寒来。", author: "《警世贤文》" },
+      { quote: "千里之行，始于足下。", author: "老子" },
+      { quote: "业精于勤，荒于嬉；行成于思，毁于随。", author: "韩愈" },
+      { quote: "天行健，君子以自强不息。", author: "《周易》" },
+      { quote: "不积跬步，无以至千里；不积小流，无以成江海。", author: "荀子" },
+      { quote: "路漫漫其修远兮，吾将上下而求索。", author: "屈原" },
+      { quote: "锲而不舍，金石可镂。", author: "荀子" },
+      { quote: "会当凌绝顶，一览众山小。", author: "杜甫" },
+      { quote: "苟日新，日日新，又日新。", author: "《大学》" },
+      { quote: "长风破浪会有时，直挂云帆济沧海。", author: "李白" },
+      { quote: "纸上得来终觉浅，绝知此事要躬行。", author: "陆游" },
+      { quote: "知之者不如好之者，好之者不如乐之者。", author: "孔子" }
+    ];
+
+    const WEEKDAYS = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+
+    const now = new Date();
+
+    // 中文日期格式：2026年7月28日 星期二
+    const dateText =
+      now.getFullYear() + "年" +
+      (now.getMonth() + 1) + "月" +
+      now.getDate() + "日 " +
+      WEEKDAYS[now.getDay()];
+
+    // 确定性选取：以本地零点计算“纪元日序号”，对数组长度取模。
+    // 同一自然日恒定，跨日必变；使用本地日期以与系统日期一致。
+    const localMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const dayNumber = Math.floor(localMidnight.getTime() / 86400000);
+    const index = ((dayNumber % QUOTES.length) + QUOTES.length) % QUOTES.length;
+    const today = QUOTES[index];
+
+    document.getElementById("greeting").textContent = "早上好，新的一天开始了！";
+    document.getElementById("date").textContent = dateText;
+    document.getElementById("quote").textContent = today.quote;
+    document.getElementById("author").textContent = today.author;
+  </script>
+</body>
+</html>
